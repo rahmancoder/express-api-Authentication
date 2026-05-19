@@ -6,38 +6,58 @@ import { verifyToken } from "../utils/jwt";
 import { sendResponse } from "../utils/sendResponse";
 
 export const auth = async (req: Request, res: Response, next: NextFunction) => {
-  try {
+  try 
+{
+
+    // Token is been saved to Request Headers Section where Key is: Authorization | Value : AccessToken
     const token = req.headers.authorization;
-    if (!token) {
+    if (!token) 
+    {
       return sendResponse(res, { message: "Access token is missing", error: true }, 401);
     }
 
     const payload = verifyToken(token, "access");
 
-    if (!payload) {
+    if (!payload) 
+    {
       return sendResponse(res, { message: "Invalid access token", error: true }, 401);
     }
 
     const user = await authService.getUserById(payload.id);
     console.log(user);
-    if (!user) {
+
+    if (!user) 
+    {
       return sendResponse(res, { message: "User not found", error: true }, 404);
     }
 
     req.user = user;
     next();
-  } catch (error) {
+
+  } 
+
+  catch (error) 
+  {
     next(error);
   }
+
 };
 
-export const authorizeRoles = (...roles: Role[]) => {
-  return (req: Request, _res: Response, next: NextFunction) => {
-    if (!req.user) {
-      return sendResponse(_res, { message: "Unauthorized", error: true }, 401);
+export const authorizeRoles = (...roles: Role[]) => 
+{
+  return (req: Request, _res: Response, next: NextFunction) => 
+    {
+    if (!req.user) 
+    {
+      return sendResponse(
+        //Confusion? _res?
+        _res, 
+        { message: "Unauthorized", error: true }, 401);
     }
 
-    if (!roles.includes(req.user.role)) {
+    if (!roles.includes(req.user.role)) 
+    {
+      //Confusion? _res?
       return sendResponse(
         _res,
         { message: "Forbidden - you don't have permission", error: true },

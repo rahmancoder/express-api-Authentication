@@ -9,6 +9,8 @@ import logger from "./middleware/logger";
 const app: Application = express();
 
 app.use(express.json());
+
+// Need Cookie Parser For RefreshToken save on Browers Cookie, for future need this to generateAccessToken if required
 app.use(cookieParser());
 app.use(logger);
 
